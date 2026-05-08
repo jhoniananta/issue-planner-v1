@@ -26,6 +26,7 @@ That is enough to learn the core loop of LLM engineering without getting buried 
 ```text
 issue-planner-v1/
 |-- issue_planner/
+|   |-- api.py
 |   |-- __init__.py
 |   |-- config.py
 |   |-- planner.py
@@ -160,6 +161,51 @@ Each case defines:
 
 The evaluator is intentionally simple and deterministic. It does not try to be a perfect judge. Its job is to catch obvious regressions when you change prompts or schemas.
 
+## Step 9: Run the FastAPI Server
+
+Start the API server:
+
+```powershell
+uvicorn issue_planner.api:app --reload
+```
+
+The API will be available at:
+
+- `http://127.0.0.1:8000/health`
+- `http://127.0.0.1:8000/plan`
+- `http://127.0.0.1:8000/docs`
+
+Example request:
+
+```powershell
+Invoke-RestMethod `
+  -Uri http://127.0.0.1:8000/plan `
+  -Method Post `
+  -ContentType "application/json" `
+  -Body '{"issue_text":"Add rate limiting to the login endpoint.","use_mock":true}'
+```
+
+Example frontend fetch:
+
+```javascript
+const response = await fetch("http://127.0.0.1:8000/plan", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    issue_text: "Add rate limiting to the login endpoint.",
+    use_mock: false,
+    include_artifact: false,
+  }),
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+For local learning, CORS is open to all origins. Do not keep that configuration for production.
+
 ## How the Code Works
 
 `main.py`
@@ -197,6 +243,12 @@ The evaluator is intentionally simple and deterministic. It does not try to be a
 - runs the planner on each case
 - scores output using deterministic checks
 - helps you compare prompt changes over time
+
+`issue_planner/api.py`
+
+- exposes the planner as HTTP endpoints
+- returns JSON for frontend clients
+- adds a health endpoint and OpenAPI docs
 
 ## Suggested Exercises After V1
 

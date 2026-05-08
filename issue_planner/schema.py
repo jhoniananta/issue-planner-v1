@@ -113,3 +113,28 @@ class EvaluationReport(BaseModel):
     passed_cases: int
     overall_score_percentage: float
     case_results: list[EvaluationCaseResult]
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ok"]
+    model: str
+    api_key_configured: bool
+
+
+class PlanRequest(BaseModel):
+    issue_text: str = Field(min_length=1, description="Issue or short spec text.")
+    use_mock: bool = Field(
+        default=False,
+        description="When true, bypasses the OpenAI API and returns the mock plan.",
+    )
+    include_artifact: bool = Field(
+        default=False,
+        description="When true, include prompts and metadata in the response.",
+    )
+
+
+class PlanResponse(BaseModel):
+    model: str
+    used_mock: bool
+    plan: ImplementationPlan
+    artifact: PlannerRunArtifact | None = None
