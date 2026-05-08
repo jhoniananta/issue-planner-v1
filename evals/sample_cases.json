@@ -1,0 +1,92 @@
+[
+  {
+    "id": "forgot-password-flow",
+    "description": "Password reset flow with privacy and token expiry requirements.",
+    "issue_text": "We need a forgot-password flow for the web login page.\n\nRequirements:\n- Users can request a password reset email from the login page.\n- The UI should not reveal whether the email exists in the system.\n- Reset links should expire after a limited time.\n- We need clear test coverage for success, invalid token, and expired token cases.",
+    "min_tasks": 3,
+    "min_test_cases": 3,
+    "required_concepts_anywhere": [
+      ["reset"],
+      ["email"],
+      ["token", "link"],
+      ["expire", "expiration", "expired"]
+    ],
+    "required_concepts_in_test_cases": [
+      ["success", "happy path"],
+      ["invalid"],
+      ["expired", "expiration"]
+    ]
+  },
+  {
+    "id": "duplicate-webhook-processing",
+    "description": "Payment webhooks must be idempotent under retries.",
+    "issue_text": "Bug report: our payment provider retries the same webhook when it does not get a fast 200 response. We sometimes create duplicate order records from repeated delivery.\n\nRequirements:\n- Make webhook handling idempotent.\n- Detect duplicate delivery safely.\n- Preserve existing success behavior for the first valid event.\n- Add test coverage for retry and duplicate-event scenarios.",
+    "min_tasks": 3,
+    "min_test_cases": 2,
+    "required_concepts_anywhere": [
+      ["idempotent", "idempotency"],
+      ["duplicate"],
+      ["webhook"],
+      ["retry", "retries"]
+    ],
+    "required_concepts_in_test_cases": [
+      ["duplicate"],
+      ["retry", "retries"]
+    ]
+  },
+  {
+    "id": "csv-export-date-filters",
+    "description": "Transaction CSV export with filters and timezone clarity.",
+    "issue_text": "Feature request: admins need to export transactions as CSV from the dashboard.\n\nRequirements:\n- Support start and end date filters.\n- Clarify which timezone is used for exported timestamps.\n- Large exports should not freeze the browser.\n- Include test coverage for filter boundaries and timezone formatting.",
+    "min_tasks": 3,
+    "min_test_cases": 2,
+    "min_open_questions": 1,
+    "required_concepts_anywhere": [
+      ["csv"],
+      ["date", "start date", "end date"],
+      ["timezone", "time zone"],
+      ["browser", "async", "background", "queue"]
+    ],
+    "required_concepts_in_test_cases": [
+      ["boundary", "start date", "end date"],
+      ["timezone", "time zone"]
+    ]
+  },
+  {
+    "id": "login-rate-limit",
+    "description": "Rate limit login attempts to reduce brute-force abuse.",
+    "issue_text": "Security task: add rate limiting to the login endpoint.\n\nRequirements:\n- Limit repeated failed attempts per IP address.\n- Return a clear but safe error response.\n- Avoid locking out successful users unnecessarily.\n- Add tests for repeated failures and recovery after the window resets.",
+    "min_tasks": 3,
+    "min_test_cases": 2,
+    "required_concepts_anywhere": [
+      ["rate limit", "throttle"],
+      ["ip", "ip address"],
+      ["login", "authentication"],
+      ["failed attempts", "failures"]
+    ],
+    "required_concepts_in_test_cases": [
+      ["repeated", "multiple", "failed attempts"],
+      ["reset", "window", "recovery"]
+    ]
+  },
+  {
+    "id": "soft-delete-user-account",
+    "description": "Soft delete user accounts while preserving auditability.",
+    "issue_text": "Feature request: add an admin action to deactivate a user account without physically deleting the database row.\n\nRequirements:\n- Prevent the user from logging in after deactivation.\n- Preserve audit history.\n- Keep existing reporting features working.\n- Add tests for deactivated login behavior and report visibility.",
+    "min_tasks": 3,
+    "min_test_cases": 2,
+    "required_concepts_anywhere": [
+      ["deactivate", "soft delete", "disabled"],
+      ["login"],
+      ["audit", "history"],
+      ["reporting", "report"]
+    ],
+    "required_concepts_in_test_cases": [
+      ["login"],
+      ["report", "reporting"]
+    ],
+    "forbidden_terms_anywhere": [
+      "hard delete"
+    ]
+  }
+]

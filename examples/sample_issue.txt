@@ -1,0 +1,7 @@
+We need a forgot-password flow for the web login page.
+
+Requirements:
+- Users can request a password reset email from the login page.
+- The UI should not reveal whether the email exists in the system.
+- Reset links should expire after a limited time.
+- We need clear test coverage for success, invalid token, and expired token cases.
